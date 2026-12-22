@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101326"><title>Гонка крику</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="shell">
+  <header><div class="brand-mark">🏁</div><div><div class="eyebrow">БРАУЗЕРНА КОРПОРАТИВНА ГРА</div><h1>ГОНКА <span>КРИКУ</span></h1></div><div class="live"><i></i> LIVE</div></header>
+  <main id="app">
+    <section class="panel landing" id="landing">
+      <div class="hero-copy"><div class="tag">ГОЛОСНІШЕ — ШВИДШЕ</div><h2>Хто докричить<br>до фінішу першим?</h2><p>Створи кімнату для компанії або приєднайся до друзів за кодом.</p></div>
+      <div class="actions"><button class="primary" id="createBtn">Створити гру <span>→</span></button><div class="join-row"><input id="roomCode" placeholder="КОД КІМНАТИ" maxlength="4"><button class="secondary" id="showJoin">Приєднатися</button></div></div>
+    </section>
+    <section class="panel hidden" id="joinPanel">
+      <button class="back" data-back>← Назад</button><h2>Приєднання до гонки</h2><label>Твоє ім'я</label><input id="playerName" maxlength="24" placeholder="Наприклад, Віталій">
+      <label>Обери свого гонщика</label><div class="avatar-grid" id="avatarGrid"></div>
+      <button class="primary wide" id="joinBtn">Увійти в гру →</button><p class="hint">Жодної реєстрації чи email. Потрібне лише ім'я.</p>
+    </section>
+    <section class="panel hidden" id="hostPanel">
+      <div class="panel-top"><div><div class="tag">ТИ ВЕДУЧИЙ</div><h2>Твоя кімната</h2></div><div class="room-code" id="hostCode">----</div></div>
+      <div class="host-tools"><div id="qr" class="qr">QR<br>КОД</div><div><strong>Скануй, щоб приєднатися</strong><p>Або введи код кімнати на стартовій сторінці.</p><div class="muted">Учасників: <b id="playerCount">0</b> / 150</div></div></div>
+      <div class="status-line" id="hostStatus">Очікуємо на учасників…</div>
+      <div class="track-list" id="hostTracks"></div>
+      <div class="host-buttons"><button class="primary" id="startBtn">Почати гонку</button><button class="secondary" id="restartBtn">↻ Перезапустити</button></div>
+      <div class="winner hidden" id="winner"></div>
+    </section>
+    <section class="panel hidden" id="playerPanel">
+      <div class="player-head"><div class="tag" id="playerRoom">КІМНАТА</div><div class="connected"><i></i> ПІДКЛЮЧЕНО</div></div>
+      <div class="player-avatar" id="myAvatar">🚗</div><h2 id="playerGreeting">Готовий до старту?</h2>
+      <p id="playerStatus">Очікуємо, поки ведучий почне гонку.</p>
+      <button class="primary wide hidden" id="micBtn">🎙 Увімкнути мікрофон</button>
+      <div class="meter"><div id="meterFill"></div></div><div class="meter-caption" id="meterCaption">Мікрофон ще не активовано</div>
+      <div class="player-track" id="playerTrack"></div>
+    </section>
+  </main>
+  <footer><span>ГОНКА КРИКУ</span><span>Грай голосно. Перемагай чесно.</span></footer>
+</div>
+<div class="toast hidden" id="toast"></div>
+<script src="/socket.io/socket.io.js"></script><script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script><script src="/app.js"></script>
+</body></html>
