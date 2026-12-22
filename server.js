@@ -9,6 +9,9 @@ const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: false }, maxHttpBufferSize: 1e5 });
 const PORT = process.env.PORT || 3000;
 app.use(express.static(path.join(__dirname, "public")));
+// QR library served locally (no CDN). qrcode is pinned to 1.4.4: newer versions no longer ship a browser build.
+const qrBrowserBuild = path.join(path.dirname(require.resolve("qrcode/package.json")), "build", "qrcode.min.js");
+app.get("/vendor/qrcode.min.js", (_, res) => res.sendFile(qrBrowserBuild));
 app.get("/health", (_, res) => res.json({ ok: true }));
 
 const rooms = new Map();
